@@ -8,7 +8,7 @@ using System; using System.Collections.Generic; using System.Linq; using Harmony
 public static class Handling
 {
     const string Key = "VG31_Manticore"; const float Deg = Mathf.Rad2Deg;
-    public static bool On = true;      // the test helper compares with and without
+    public static bool On = true; static bool Act => On && Host.Help;      // the test helper compares with and without
     static BepInEx.Logging.ManualLogSource log; static bool failed; static float lean; static Aircraft known; static object fbw, hover; static ConstantSpeedProp[] fans; static bool set; static float oldGain, oldVane; static Vector3 oldDiff; static TiltWingController tilting; static float back, cut, sum, kept, gas;
     static object F(object o, string n) => AccessTools.Field(o.GetType(), n).GetValue(o); static void S(object o, string n, object v) => AccessTools.Field(o.GetType(), n).SetValue(o, v);
     public static void Install(Harmony h, BepInEx.Logging.ManualLogSource l)
@@ -35,9 +35,9 @@ public static class Handling
         try
         {
             var a = (Aircraft)F(__instance, "aircraft"); if (a == null || a.definition == null || a.definition.jsonKey != Key || !GameManager.IsLocalAircraft(a) || a.rb == null) return;
-            if (known != a) Learn(a, __instance); if (set != On) Values(On); back = 0; float was = cut; cut = 0; if (!On || a.radarAlt < 1) { sum = 0; return; }
+            if (known != a) Learn(a, __instance); if (set != Act) Values(Act); back = 0; float was = cut; cut = 0; if (!Act || a.radarAlt < 1) { sum = 0; return; }
             var t = a.transform; var v = t.InverseTransformDirection(a.rb.linearVelocity); float speed = new Vector2(a.rb.linearVelocity.x, a.rb.linearVelocity.z).magnitude, bank = Mathf.Atan2(-t.right.y, t.up.y) * Deg, nose = Mathf.Asin(Mathf.Clamp(t.forward.y, -1, 1)) * Deg;      // speed is over the ground, so a straight climb counts as slow; right wing down and nose up are positive; stick pitch forward is positive
-            float pitch = inputs.pitch, roll = inputs.roll, yaw = inputs.yaw;
+            float pitch = Firm.Soft(inputs.pitch), roll = Firm.Soft(inputs.roll), yaw = inputs.yaw;
             float free = Fade(v.z, 12, 32), slip = Mathf.Atan2(v.x, Mathf.Max(v.z, .1f)) * Deg, slipMax = Mathf.Lerp(MostSlip, 180, free);
             S(fbw, "yawWeathervaneStrength", Vane * (1 - .8f * Mathf.Abs(yaw)) * (1 - Fade(v.z, 10, 25)));      // Q and E held: the pull back into the wind lets go
             if (a.IsAutoHoverEnabled()) { back = Mathf.Clamp(v.z * .02f, -.18f, .18f); inputs.yaw = Mathf.Clamp(yaw, -Room(slipMax - slip), Room(slipMax + slip)); return; }
@@ -71,6 +71,6 @@ public static class Handling
     static bool Ours(ConstantSpeedProp p) { if (failed || cut <= 0 || fans == null) return false; foreach (var f in fans) if ((object)f == p) return true; return false; }
     static void CutStart(ConstantSpeedProp __instance, ControlInputs ___controlInputs, out float __state) { __state = -1; if (!Ours(__instance)) return; __state = ___controlInputs.throttle; ___controlInputs.throttle = Mathf.Max(__state - cut, Mathf.Min(__state, .1f)); }
     static void CutEnd(ControlInputs ___controlInputs, float __state) { if (__state >= 0) ___controlInputs.throttle = __state; }
-    static bool mine; static void TiltStart(TiltWingController __instance) { mine = !failed && On && known != null && __instance == tilting; lean = mine ? Mathf.MoveTowards(lean, back, Time.fixedDeltaTime * .5f) : lean; } static void TiltEnd() { mine = false; }
+    static bool mine; static void TiltStart(TiltWingController __instance) { mine = !failed && Act && known != null && __instance == tilting; lean = mine ? Mathf.MoveTowards(lean, back, Time.fixedDeltaTime * .5f) : lean; } static void TiltEnd() { mine = false; }
     static void Lean(ref float tiltCorrection) { if (mine) tiltCorrection -= lean; }
 }

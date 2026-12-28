@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.22
+
+- New weapon, the IRM-V Viper: a short-range heat-seeking missile (500 m to 16 km) that is very hard to fool with flares, turns hard and reaches about Mach 4.5. One on each outer pylon, one or two on each middle pylon.
+- The AAM-29 Scythe can be carried on the middle and outer pylons.
+- A nose radar (20 km) and an ejection seat.
+- New firm control mode: turns stop sooner, small mouse movements are finer, the turrets are faster, and the weapons need no gear key. F8 changes back to the way 1.0.21 flew.
+- In multiplayer the host decides whether the flight help may be used (right Shift + F8). Without this mod on the host it stays off.
+- Five more liveries: Forest, Arctic, Tiger, Night and RDC Special. The download is larger because of them.
+
 ## 1.0.21
 First public release, for Nuclear Option 0.35.4.
 
