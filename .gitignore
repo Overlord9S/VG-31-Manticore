@@ -1,0 +1,6 @@
+# game files and build output never belong in this repository
+*.dll
+*.nobp
+*.zip
+bin/
+obj/
