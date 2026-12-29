@@ -30,6 +30,14 @@ Both files are needed.
 
 The VG-31 appears at helipads and in the hangars of carriers, destroyers and frigates. In multiplayer every player should have the same version, the host included (see Multiplayer below).
 
+## Feedback and ideas
+
+Tell me what you think, good or bad. It decides what gets changed next. You need a free GitHub account.
+
+- [Report a problem](https://github.com/Overlord9S/VG-31-Manticore/issues/new?template=1-bug.yml)
+- [Suggest an idea](https://github.com/Overlord9S/VG-31-Manticore/issues/new?template=2-idea.yml)
+- [Ask a question or just talk](https://github.com/Overlord9S/VG-31-Manticore/discussions)
+
 ## Weapons
 
 ![The VG-31 with the weapons it can carry](pictures/02.jpg)

@@ -1,0 +1,45 @@
+name: Something is broken
+description: A crash, a bug or something that does not work as the README says.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? A screenshot or a short clip helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Mod version
+      placeholder: 1.0.22
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Nuclear Option version
+      placeholder: 0.35.4
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did it happen?
+      options:
+        - Playing alone
+        - Multiplayer, I was the host
+        - Multiplayer, I joined someone
+        - Dedicated server
+        - The game does not start or the aircraft does not appear
+    validations:
+      required: true
+  - type: input
+    id: mods
+    attributes:
+      label: Other mods you use
+      placeholder: None, or their names
+  - type: textarea
+    id: log
+    attributes:
+      label: Log file
+      description: "If you can, drag in `BepInEx\\LogOutput.log` from your Nuclear Option folder. It is made new at every start, so take it right after the problem. It is public here and can contain your Windows user name, so look through it first."

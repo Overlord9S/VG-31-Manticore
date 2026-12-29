@@ -1,0 +1,27 @@
+name: Idea or wish
+description: Something you would like added or changed, such as handling, weapons, looks or sounds.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is it about?
+      options:
+        - Handling and controls
+        - Weapons
+        - Looks, cockpit or liveries
+        - Multiplayer
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it make better?
+      description: Pictures or links are welcome.
