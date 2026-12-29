@@ -19,10 +19,10 @@ A one-seat attack aircraft for **Nuclear Option**, carried by two tilting ducted
 
 With the [Nuclear Option Mod Manager](https://github.com/Combat787/NOMM): search for "Manticore" and press install. By hand:
 
-1. Download `VG-31_Manticore_1.0.22.zip` from the Releases page.
+1. Download `VG-31_Manticore_1.0.23.zip` from the Releases page.
 2. If you have an older version, delete the folder `BepInEx\plugins\Manticore` first.
 3. Unpack the zip into your `Nuclear Option` folder. You should then have these two files in `BepInEx\plugins\Manticore\`:
-   - `VG-31 Manticore_1.0.22.nobp`: the aircraft.
+   - `VG-31 Manticore_1.0.23.nobp`: the aircraft.
    - `ManticoreLoadout.dll`: flight help, control modes, rocket sight, weapon list and loading screen pictures.
 4. Start the game. The first start takes a little longer while the file is unpacked.
 
@@ -53,7 +53,7 @@ Tell me what you think, good or bad. It decides what gets changed next. You need
 
 The **Super Hellfire** is this aircraft's own missile: the warhead and seeker of the AGM-48, about twice as fast (about 750 m/s at its peak, 20 km in 37 s). It reaches from 1 to 25 km and also follows aircraft flying at up to 350 km/h.
 
-The **IRM-V Viper** is a short-range heat-seeking missile for use against aircraft. It is very hard to fool with flares, turns hard and reaches about Mach 4.5 while its motor burns; after that it slows down. It reaches from 500 m to 16 km. Close shots far off the nose from slow flight can miss.
+The **IRM-V Viper** is a short-range heat-seeking missile for use against aircraft. It is very hard to fool with flares, turns hard and reaches about Mach 4.5. It keeps most of its speed after the motor stops, and its 14 kg warhead goes off when it passes close to the target. It reaches from 500 m to 16 km. Close shots far off the nose from slow flight can miss.
 
 Two more weapons are its own, both **unguided** with high-explosive warheads: the **UR-70**, a pod with 19 rockets of 70 mm (up to 2.5 km), and the **HR-160**, four heavy rockets of 160 mm (400 m to 3 km). A mark on the ground shows where the next rocket will land, with distance and flight time. With a target selected it also says how far off the shot would be, and for a driving target it shows a cross to put the ring on. AI pilots do not use them.
 

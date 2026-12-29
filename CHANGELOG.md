@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.23
+
+- The IRM-V Viper hits harder: its warhead is 14 kg instead of 8. In tests on an attack helicopter, one burst 5 m away was usually enough to bring it down; the old warhead usually needed three.
+- The Viper keeps its speed better after its motor stops, so it gets to far targets sooner: a jet flying towards you from 16 km away is hit after about 12 seconds instead of 16.
+- Problems and ideas can now be sent in on GitHub, see "Feedback and ideas" in the README.
+
 ## 1.0.22
 
 - New weapon, the IRM-V Viper: a short-range heat-seeking missile (500 m to 16 km) that is very hard to fool with flares, turns hard and reaches about Mach 4.5. One on each outer pylon, one or two on each middle pylon.

@@ -1,8 +1,8 @@
 // Keeps the weapon menu of the VG-31 Manticore to the game's own weapons and its own.  Other weapon mods add theirs to every aircraft they find; no other aircraft and no other mod is touched.
 // It also ends the range shown for the Super Hellfire at 25 km: the game works that number out from the height of the launch, and in thin air it grows.
 using System; using System.Collections.Generic; using System.Linq; using BepInEx; using HarmonyLib; using UnityEngine; using UnityEngine.SceneManagement;
-[assembly: System.Reflection.AssemblyVersion("1.0.22.0")] [assembly: System.Reflection.AssemblyFileVersion("1.0.22.0")]
-[BepInPlugin("vg31.manticore.loadout", "VG-31 Manticore Loadout", "1.0.22")]
+[assembly: System.Reflection.AssemblyVersion("1.0.23.0")] [assembly: System.Reflection.AssemblyFileVersion("1.0.23.0")]
+[BepInPlugin("vg31.manticore.loadout", "VG-31 Manticore Loadout", "1.0.23")]
 public class ManticoreLoadout : BaseUnityPlugin
 {
     static readonly HashSet<string> Own = new HashSet<string> { "turret_30mmHE_750", "RocketPod1_single", "Rocket2_4Pod", "VG31_UR70_pod19", "VG31_HR160_quad", "VG31_SuperHellfire_quad", "VG31_SuperHellfire_double", "AGM1_quad", "AGM1_double_compact", "ATGM1_quad", "AGM_heavy_single", "AGM_scanner1_double_compact", "IRMS1_triple", "IRMS1_double", "AAM3_single", "AAM1_single", "AAM2_single", "VG31_Viper_single", "VG31_Viper_double", "gunpod_20mm", "ECMPod1" };
